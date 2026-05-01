@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Foodie - Fast Food Delivery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #ff6b35;
+  --primary-dark: #e55a2b;
+  --secondary: #2ecc71;
+  --dark: #1a1a2e;
+  --dark-secondary: #16213e;
+  --light: #ffffff;
+  --gray: #6c757d;
+  --gray-light: #f8f9fa;
+  --gradient: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  --gradient-green: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--gray-light);
+  color: var(--dark);
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(46, 204, 113, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(255, 107, 53, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 15%;
+  left: 5%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: floatShape1 15s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body > .shape-1,
+body > .shape-2,
+body > .shape-3 {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+body > .shape-1 {
+  top: 60%;
+  right: 10%;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(46, 204, 113, 0.08) 0%, transparent 70%);
+  animation: floatShape2 12s ease-in-out infinite;
+}
+
+body > .shape-2 {
+  top: 30%;
+  right: 25%;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+  animation: floatShape3 18s ease-in-out infinite;
+}
+
+body > .shape-3 {
+  bottom: 20%;
+  left: 15%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.06) 0%, transparent 70%);
+  animation: floatShape1 20s ease-in-out infinite reverse;
+}
+
+@keyframes floatShape1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+@keyframes floatShape2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, -20px) scale(1.15); }
+}
+
+@keyframes floatShape3 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(20px, 30px) rotate(180deg); }
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 5px;
+}
+
+/* LOADING ANIMATION */
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--dark);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-content {
+  text-align: center;
+}
+
+.loader-icon {
+  width: 100px;
+  height: 100px;
+  background: var(--gradient);
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  color: white;
+  animation: bounce 1s ease infinite, rotate 2s ease infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.loader-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  animation: pulse 1.5s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 245, 240, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 30px rgba(255, 107, 53, 0.1);
+  transition: all 0.3s ease;
+  animation: slideDown 0.8s ease;
+  border-bottom: 1px solid rgba(255, 107, 53, 0.08);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+header.scrolled {
+  padding: 10px 5%;
+  box-shadow: 0 5px 30px rgba(0,0,0,0.15);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 50px;
+  height: 50px;
+  background: var(--gradient);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  box-shadow: 0 8px 25px rgba(255,107,53,0.4);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.logo-text {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.logo-text span {
+  color: var(--primary);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+nav a {
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.cart-btn {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  border: none;
+  background: var(--gray-light);
+  color: var(--dark);
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cart-btn:hover {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.1) rotate(5deg);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 22px;
+  height: 22px;
+  background: var(--primary);
+  border-radius: 50%;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.order-btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  background: var(--gradient);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.order-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.order-btn:hover::before {
+  left: 100%;
+}
+
+.order-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+}
+
+.order-btn:active {
+  transform: scale(0.95);
+}
+
+/* HERO SECTION */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 5% 80px;
+  background: 
+    linear-gradient(135deg, #fff5f2 0%, #fff 50%, #fff5f2 100%),
+    radial-gradient(circle at 20% 30%, rgba(255, 107, 53, 0.15) 0%, transparent 30%),
+    radial-gradient(circle at 80% 70%, rgba(46, 204, 113, 0.1) 0%, transparent 30%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 80%;
+  height: 150%;
+  background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0c2 10 10 20 20 20-10 0-20-10-20-20zm0 60c-2-10-10-20-20-20 10 0 20 10 20 20z' fill='%23ff6b35' fill-opacity='0.08'/%3E%3Ccircle cx='40' cy='40' r='3' fill='%23ff6b35' fill-opacity='0.1'/%3E%3C/svg%3E");
+  animation: rotateBg 30s infinite linear;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 60%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: floatBlob 8s ease-in-out infinite;
+}
+
+@keyframes rotateBg {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatBlob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.1); }
+}
+
+.hero-content {
+  max-width: 600px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: white;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 25px;
+  box-shadow: 0 5px 25px rgba(255,107,53,0.15);
+  animation: slideInLeft 0.8s ease;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-title {
+  font-size: 65px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  color: var(--dark);
+}
+
+.hero-title span {
+  color: var(--primary);
+  display: inline-block;
+  animation: textReveal 1s ease 0.5s both;
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-description {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--gray);
+  margin-bottom: 35px;
+  animation: slideInLeft 0.8s ease 0.2s both;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 50px;
+  margin-bottom: 35px;
+  animation: slideInLeft 0.8s ease 0.4s both;
+}
+
+.stat-item {
+  text-align: center;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.stat-item:nth-child(1) { animation-delay: 0.6s; }
+.stat-item:nth-child(2) { animation-delay: 0.7s; }
+.stat-item:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-number {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--gray);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  animation: slideInLeft 0.8s ease 0.6s both;
+}
+
+.order-now-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 40px;
+  border: none;
+  border-radius: 30px;
+  background: var(--gradient);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.order-now-btn::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 100%;
+  background: rgba(255,255,255,0.3);
+  transition: width 0.3s ease;
+  left: 0;
+  top: 0;
+}
+
+.order-now-btn:hover::after {
+  width: 100%;
+}
+
+.order-now-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(255,107,53,0.4);
+}
+
+.order-now-btn:active {
+  transform: scale(0.98);
+}
+
+.menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 40px;
+  border: 3px solid var(--primary);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.menu-btn:hover {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.02);
+}
+
+/* HERO IMAGE */
+.hero-image {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 45%;
+  max-width: 600px;
+  animation: floatUp 1s ease 0.4s both;
+}
+
+@keyframes floatUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.hero-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 30px;
+  box-shadow: 0 30px 60px rgba(255,107,53,0.3);
+}
+
+.floating-food {
+  position: absolute;
+  animation: bounce 3s infinite ease-in-out;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+}
+
+.food-1 {
+  top: 20%;
+  right: 25%;
+  font-size: 50px;
+  animation-delay: 0s;
+}
+
+.food-2 {
+  bottom: 25%;
+  right: 15%;
+  font-size: 40px;
+  animation-delay: 0.5s;
+}
+
+.food-3 {
+  top: 40%;
+  right: 5%;
+  font-size: 35px;
+  animation-delay: 1s;
+}
+
+.food-4 {
+  bottom: 15%;
+  right: 35%;
+  font-size: 30px;
+  animation-delay: 1.5s;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-15px) rotate(5deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-15px) rotate(-5deg); }
+}
+
+/* CATEGORIES */
+.categories {
+  padding: 80px 5%;
+  background: 
+    linear-gradient(180deg, #ffffff 0%, #fff9f5 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.categories::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 15% 30%, rgba(255, 107, 53, 0.12) 0%, transparent 35%),
+    radial-gradient(circle at 85% 70%, rgba(46, 204, 113, 0.08) 0%, transparent 35%),
+    radial-gradient(circle at 50% 100%, rgba(255, 107, 53, 0.06) 0%, transparent 50%);
+}
+
+.categories::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-title {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-subtitle {
+  font-size: 18px;
+  color: var(--gray);
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.category-card {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(145deg, #ffffff 0%, #fff5f0 100%);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 107, 53, 0.1);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 20px 50px rgba(255,107,53,0.25);
+  border-color: rgba(255, 107, 53, 0.3);
+}
+
+.category-card:hover::before {
+  opacity: 1;
+}
+
+.category-card.active {
+  background: var(--gradient);
+  color: white;
+}
+
+.category-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 15px;
+  background: white;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.category-card:hover .category-icon {
+  transform: scale(1.1) rotate(10deg);
+  background: rgba(255,255,255,0.9);
+}
+
+.category-card.active .category-icon {
+  background: rgba(255,255,255,0.3);
+}
+
+.category-name {
+  font-size: 16px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.category-count {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 5px;
+  position: relative;
+  z-index: 1;
+}
+
+/* POPULAR FOODS */
+.foods-section {
+  padding: 80px 5%;
+  background: 
+    linear-gradient(180deg, #fff 0%, #f8f5f2 100%),
+    radial-gradient(circle at 10% 20%, rgba(255, 107, 53, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(46, 204, 113, 0.04) 0%, transparent 40%);
+  position: relative;
+}
+
+.foods-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(180deg, #fff 0%, transparent 100%);
+}
+
+.foods-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 107, 53, 0.03) 100%);
+}
+
+.foods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.food-card {
+  background: linear-gradient(145deg, #ffffff 0%, #fff8f5 100%);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  opacity: 0;
+  animation: cardEnter 0.6s ease forwards;
+  border: 1px solid rgba(255, 107, 53, 0.08);
+}
+
+.food-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(180deg, rgba(255, 107, 53, 0.03) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.food-card:nth-child(1) { animation-delay: 0.1s; }
+.food-card:nth-child(2) { animation-delay: 0.2s; }
+.food-card:nth-child(3) { animation-delay: 0.3s; }
+.food-card:nth-child(4) { animation-delay: 0.4s; }
+.food-card:nth-child(5) { animation-delay: 0.5s; }
+.food-card:nth-child(6) { animation-delay: 0.6s; }
+.food-card:nth-child(7) { animation-delay: 0.7s; }
+.food-card:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.food-card:hover {
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(255,107,53,0.25);
+}
+
+.food-image {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.food-card:hover .food-image img {
+  transform: scale(1.15) rotate(2deg);
+}
+
+.food-tag {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 8px 16px;
+  background: var(--secondary);
+  color: white;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 2;
+  animation: slideIn 0.5s ease;
+}
+
+.food-tag.non-veg {
+  background: #e74c3c;
+}
+
+.food-tag.veg {
+  background: var(--secondary);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  color: var(--gray);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.2) rotate(15deg);
+  background: var(--primary);
+  color: white;
+}
+
+.favorite-btn.active {
+  background: var(--primary);
+  color: white;
+  animation: heartBeat 0.5s ease;
+}
+
+@keyframes heartBeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.3); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.food-info {
+  padding: 25px;
+}
+
+.food-name {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.food-card:hover .food-name {
+  color: var(--primary);
+}
+
+.food-restaurant {
+  font-size: 14px;
+  color: var(--gray);
+  margin-bottom: 15px;
+}
+
+.food-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.rating-star {
+  color: #ffc107;
+  animation: starGlow 2s ease infinite;
+}
+
+@keyframes starGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.3); }
+}
+
+.rating-value {
+  font-weight: 600;
+}
+
+.rating-count {
+  color: var(--gray);
+  font-size: 13px;
+}
+
+.food-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.food-price {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.add-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  border: none;
+  background: var(--gradient);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.add-btn::before {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  transition: all 0.3s ease;
+}
+
+.add-btn::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(255,107,53,0.4);
+}
+
+.add-btn:hover::before {
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.add-btn:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* HOW IT WORKS */
+.steps-section {
+  padding: 100px 5%;
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.steps-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(255,107,53,0.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(46,204,113,0.1) 0%, transparent 40%);
+}
+
+.steps-section .section-title {
+  color: white;
+  position: relative;
+  z-index: 1;
+}
+
+.steps-section .section-subtitle {
+  color: rgba(255,255,255,0.6);
+  position: relative;
+  z-index: 1;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.step-card {
+  text-align: center;
+  padding: 40px 30px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 25px;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.step-card:hover::before {
+  transform: scaleX(1);
+}
+
+.step-card:hover {
+  transform: translateY(-15px);
+  background: rgba(255,255,255,0.1);
+}
+
+.step-number {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 25px;
+  background: var(--gradient);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+  position: relative;
+}
+
+.step-number::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--gradient);
+  animation: pulseRing 2s ease infinite;
+  z-index: -1;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.step-icon {
+  font-size: 50px;
+  margin-bottom: 20px;
+  display: inline-block;
+  animation: iconBounce 2s ease infinite;
+}
+
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.step-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.step-description {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+}
+
+/* APP DOWNLOAD */
+.app-section {
+  padding: 120px 5%;
+  background: 
+    linear-gradient(135deg, #fff5f2 0%, #ffe8d6 50%, #fff0e6 100%),
+    radial-gradient(circle at 30% 20%, rgba(255, 107, 53, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(46, 204, 113, 0.1) 0%, transparent 40%);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 60%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.08) 0%, transparent 70%);
+  animation: rotateSlow 20s infinite linear;
+}
+
+.app-section::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  right: -10%;
+  width: 50%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(46, 204, 113, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: floatBlob 10s ease-in-out infinite reverse;
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.app-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.app-text h2 {
+  font-size: 52px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.app-text p {
+  font-size: 18px;
+  color: var(--gray);
+  margin-bottom: 35px;
+  line-height: 1.7;
+}
+
+.app-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.app-store-btn {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 30px;
+  background: var(--dark);
+  border: none;
+  border-radius: 15px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-store-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.app-store-btn:hover::before {
+  left: 100%;
+}
+
+.app-store-btn:hover {
+  transform: translateY(-8px) rotateX(10deg);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.app-store-btn i {
+  font-size: 35px;
+}
+
+.app-store-btn span {
+  text-align: left;
+}
+
+.app-store-btn .small {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.app-store-btn .big {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.app-image {
+  position: relative;
+}
+
+.app-image img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 30px;
+  box-shadow: 0 30px 60px rgba(255,107,53,0.3);
+  animation: phoneFloat 4s ease-in-out infinite;
+}
+
+@keyframes phoneFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+/* TESTIMONIALS */
+.testimonials-section {
+  padding: 100px 5%;
+  background: 
+    linear-gradient(180deg, #ffffff 0%, #fff8f5 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonials-section::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.testimonials-section::after {
+  content: '';
+  position: absolute;
+  bottom: 20%;
+  right: 10%;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(46, 204, 113, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.testimonial-card {
+  padding: 35px;
+  background: var(--gray-light);
+  border-radius: 25px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: 10px;
+  right: 30px;
+  font-size: 120px;
+  color: var(--primary);
+  opacity: 0.1;
+  font-family: serif;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.testimonial-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover .testimonial-avatar {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.testimonial-info h4 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.testimonial-info span {
+  font-size: 14px;
+  color: var(--gray);
+}
+
+.testimonial-rating {
+  color: #ffc107;
+  margin-bottom: 15px;
+}
+
+.testimonial-rating i {
+  animation: starPop 0.3s ease forwards;
+  opacity: 0;
+}
+
+.testimonial-rating i:nth-child(1) { animation-delay: 0.1s; }
+.testimonial-rating i:nth-child(2) { animation-delay: 0.2s; }
+.testimonial-rating i:nth-child(3) { animation-delay: 0.3s; }
+.testimonial-rating i:nth-child(4) { animation-delay: 0.4s; }
+.testimonial-rating i:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes starPop {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.testimonial-text {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--gray);
+}
+
+/* FOOTER */
+footer {
+  padding: 60px 5% 30px;
+  background: var(--dark);
+  color: white;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 50px;
+  max-width: 1200px;
+  margin: 0 auto 50px;
+}
+
+.footer-brand .logo-text {
+  color: white;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.footer-brand p {
+  color: rgba(255,255,255,0.6);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icon {
+  width: 45px;
+  height: 45px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  background: var(--primary);
+  transform: translateY(-8px) rotate(10deg);
+}
+
+.footer-section h4 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 15px;
+}
+
+.footer-section ul li a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.footer-section ul li a::before {
+  content: '→';
+  position: absolute;
+  left: -20px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  color: var(--primary);
+}
+
+.footer-section ul li a:hover {
+  color: var(--primary);
+  padding-left: 15px;
+}
+
+.footer-section ul li a:hover::before {
+  opacity: 1;
+  left: 0;
+}
+
+.footer-bottom {
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+}
+
+.footer-links {
+  display: flex;
+  gap: 30px;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+/* CART SIDEBAR */
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: -450px;
+  width: 450px;
+  height: 100vh;
+  background: white;
+  z-index: 2000;
+  transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 50px rgba(0,0,0,0.2);
+}
+
+.cart-sidebar.active {
+  right: 0;
+}
+
+.cart-header {
+  padding: 25px;
+  background: var(--gradient);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-header h3 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.cart-close {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cart-close:hover {
+  background: rgba(255,255,255,0.3);
+  transform: rotate(90deg);
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: var(--gray-light);
+  border-radius: 15px;
+  margin-bottom: 15px;
+  animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.cart-item-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.cart-item-price {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.qty-btn:hover {
+  background: var(--primary-dark);
+  transform: scale(1.1);
+}
+
+.qty-btn:active {
+  transform: scale(0.9);
+}
+
+.cart-item-qty span {
+  font-weight: 600;
+  min-width: 25px;
+  text-align: center;
+}
+
+.cart-item-remove {
+  width: 35px;
+  height: 35px;
+  border: none;
+  background: #ff4757;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cart-item-remove:hover {
+  transform: scale(1.1) rotate(10deg);
+}
+
+.cart-footer {
+  padding: 25px;
+  border-top: 1px solid var(--gray-light);
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.cart-total span:last-child {
+  color: var(--primary);
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 15px;
+  background: var(--gradient);
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.checkout-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.checkout-btn:hover::before {
+  left: 100%;
+}
+
+.checkout-btn:hover {
+  box-shadow: 0 10px 30px rgba(255,107,53,0.4);
+  transform: translateY(-3px);
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.cart-empty i {
+  font-size: 80px;
+  color: var(--gray);
+  margin-bottom: 20px;
+  animation: shake 1s ease infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+.cart-empty h4 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.cart-empty p {
+  color: var(--gray);
+}
+
+/* CART OVERLAY */
+.cart-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1500;
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.cart-overlay.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--dark);
+  padding: 18px 35px;
+  border-radius: 15px;
+  color: white;
+  font-weight: 600;
+  z-index: 3000;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+.toast i {
+  color: var(--secondary);
+  animation: bounceIn 0.5s ease;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* SCROLL ANIMATIONS */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+
+.scroll-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero {
+    padding-top: 150px;
+  }
+  
+  .hero-title {
+    font-size: 48px;
+  }
+  
+  .hero-image {
+    width: 40%;
+    right: 0;
+  }
+  
+  .app-content {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 12px 20px;
+  }
+  
+  nav {
+    display: none;
+  }
+  
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 130px 20px 60px;
+    min-height: auto;
+  }
+  
+  .hero-content {
+    max-width: 100%;
+  }
+  
+  .hero-title {
+    font-size: 36px;
+  }
+  
+  .hero-stats {
+    justify-content: center;
+  }
+  
+  .hero-image {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    margin-top: 40px;
+    transform: none;
+    top: auto;
+    right: auto;
+  }
+  
+  .floating-food {
+    display: none;
+  }
+  
+  .hero-buttons {
+    flex-direction: column;
+  }
+  
+  .section-title {
+    font-size: 32px;
+  }
+  
+  .categories-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  
+  .foods-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+  
+  .app-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .app-buttons {
+    justify-content: center;
+    flex-direction: column;
+  }
+  
+  .app-image {
+    order: -1;
+  }
+  
+  .cart-sidebar {
+    width: 100%;
+    right: -100%;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .footer-social {
+    justify-content: center;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+</style>
+</head>
+<body>
+<!-- Floating Background Shapes -->
+<div class="shape-1"></div>
+<div class="shape-2"></div>
+<div class="shape-3"></div>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-icon">🍔</div>
+    <div class="loader-text">Loading deliciousness...</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <div class="logo-icon"><i class="fas fa-utensils"></i></div>
+    <span class="logo-text">Food<span>ie</span></span>
+  </a>
+  
+  <nav>
+    <a href="#hero" onclick="scrollToSection('hero')">Home</a>
+    <a href="#menu" onclick="scrollToSection('menu')">Menu</a>
+    <a href="#steps" onclick="scrollToSection('steps')">How It Works</a>
+    <a href="#testimonials" onclick="scrollToSection('testimonials')">Reviews</a>
+  </nav>
+  
+  <div class="header-actions">
+    <button class="cart-btn" onclick="toggleCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="order-btn">Order Now</button>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-motorcycle"></i>
+      Fast Delivery in 30 Minutes
+    </div>
+    <h1 class="hero-title">
+      Delicious Food<br>
+      <span>Delivered Fast</span>
+    </h1>
+    <p class="hero-description">
+      Order your favorite meals from the best restaurants in town. 
+      Fresh, hot, and delivered right to your doorstep within minutes.
+    </p>
+    
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Restaurants</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Happy Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">30min</div>
+        <div class="stat-label">Fast Delivery</div>
+      </div>
+    </div>
+    
+    <div class="hero-buttons">
+      <button class="order-now-btn" onclick="scrollToMenu()">
+        <i class="fas fa-shopping-bag"></i>
+        Order Now
+      </button>
+      <button class="menu-btn">
+        <i class="fas fa-play"></i>
+        View Menu
+      </button>
+    </div>
+  </div>
+  
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Delicious Pizza">
+    <div class="floating-food food-1">🍕</div>
+    <div class="floating-food food-2">🍔</div>
+    <div class="floating-food food-3">🍟</div>
+    <div class="floating-food food-4">🌭</div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <h2 class="section-title">Browse by Category</h2>
+    <p class="section-subtitle">Find your favorite food type</p>
+  </div>
+  
+  <div class="categories-grid" id="categoriesGrid">
+    <!-- Categories rendered by JS -->
+  </div>
+</section>
+
+<!-- POPULAR FOODS -->
+<section class="foods-section" id="menu">
+  <div class="section-header">
+    <h2 class="section-title">Popular Foods</h2>
+    <p class="section-subtitle">Most ordered dishes by our customers</p>
+  </div>
+  
+  <div class="foods-grid" id="foodsGrid">
+    <!-- Foods rendered by JS -->
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps-section" id="steps">
+  <div class="section-header">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">Order food in three simple steps</p>
+  </div>
+  
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-number">1</div>
+      <div class="step-icon">📍</div>
+      <h3 class="step-title">Choose Location</h3>
+      <p class="step-description">Select your delivery location and browse nearby restaurants</p>
+    </div>
+    
+    <div class="step-card">
+      <div class="step-number">2</div>
+      <div class="step-icon">🍔</div>
+      <h3 class="step-title">Choose Food</h3>
+      <p class="step-description">Browse menus and add your favorite dishes to the cart</p>
+    </div>
+    
+    <div class="step-card">
+      <div class="step-number">3</div>
+      <div class="step-icon">🛵</div>
+      <h3 class="step-title">Get Delivery</h3>
+      <p class="step-description">Track your order and get it delivered to your doorstep</p>
+    </div>
+  </div>
+</section>
+
+<!-- APP DOWNLOAD -->
+<section class="app-section">
+  <div class="app-content">
+    <div class="app-text">
+      <h2>Download Our App</h2>
+      <p>Get the best food delivery experience. Order from your favorite restaurants and track your delivery in real-time.</p>
+      <div class="app-buttons">
+        <button class="app-store-btn">
+          <i class="fab fa-apple"></i>
+          <span>
+            <div class="small">Download on the</div>
+            <div class="big">App Store</div>
+          </span>
+        </button>
+        <button class="app-store-btn">
+          <i class="fab fa-google-play"></i>
+          <span>
+            <div class="small">Get it on</div>
+            <div class="big">Google Play</div>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="app-image">
+      <img src="https://images.unsplash.com/photo-1554672723-b20852b1b5c4?w=400&q=80" alt="Mobile App">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-header">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-subtitle">Real feedback from verified orders</p>
+  </div>
+  
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Customer" class="testimonial-avatar">
+        <div class="testimonial-info">
+          <h4>John Smith</h4>
+          <span>Ordered from Pizza Hut</span>
+        </div>
+      </div>
+      <div class="testimonial-rating">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <p class="testimonial-text">"Amazing delivery time! Got my pizza hot and fresh within 25 minutes. The food quality was excellent and the driver was very friendly."</p>
+    </div>
+    
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Customer" class="testimonial-avatar">
+        <div class="testimonial-info">
+          <h4>Sarah Johnson</h4>
+          <span>Ordered from Biryani House</span>
+        </div>
+      </div>
+      <div class="testimonial-rating">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <p class="testimonial-text">"Best food delivery app! The variety of restaurants is amazing and the tracking feature is super helpful. Highly recommend!"</p>
+    </div>
+    
+    <div class="testimonial-card">
+      <div class="testimonial-header">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Customer" class="testimonial-avatar">
+        <div class="testimonial-info">
+          <h4>Mike Davis</h4>
+          <span>Ordered from Burger King</span>
+        </div>
+      </div>
+      <div class="testimonial-rating">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+      </div>
+      <p class="testimonial-text">"Great app with excellent customer service. Had an issue with my order and they resolved it immediately. Will definitely order again!"</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <span class="logo-text">Food<span>ie</span></span>
+      <p>Delivering delicious meals from the best restaurants directly to your doorstep. Fresh, hot, and on time!</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h4>For Restaurants</h4>
+      <ul>
+        <li><a href="#">Partner with Us</a></li>
+        <li><a href="#">Restaurant Login</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-section">
+      <h4>Contact Us</h4>
+      <ul>
+        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Food Street, City</a></li>
+        <li><a href="#"><i class="fas fa-phone"></i> +1 234 567 890</a></li>
+        <li><a href="#"><i class="fas fa-envelope"></i> support@foodie.com</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p>&copy; 2024 Foodie. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <!-- Cart items rendered by JS -->
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total:</span>
+      <span id="cartTotal">$0.00</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMessage">Item added to cart!</span>
+</div>
+
+<script>
+  // Hide loader
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1500);
+  });
+
+  // Categories Data
+  const categories = [
+    { id: 1, name: 'Pizza', icon: '🍕', count: '120+ items' },
+    { id: 2, name: 'Burger', icon: '🍔', count: '80+ items' },
+    { id: 3, name: 'Biryani', icon: '🍚', count: '60+ items' },
+    { id: 4, name: 'Chinese', icon: '🥡', count: '90+ items' },
+    { id: 5, name: 'Desserts', icon: '🍰', count: '50+ items' },
+    { id: 6, name: 'Drinks', icon: '🥤', count: '40+ items' }
+  ];
+
+  // Food Items Data
+  const foods = [
+    {
+      id: 1,
+      name: "Pepperoni Pizza",
+      restaurant: "Pizza Hut",
+      rating: 4.8,
+      reviews: 1250,
+      price: 15.99,
+      image: "https://images.unsplash.com/photo-1628840042765-3565da387639?w=400&q=80",
+      tag: "Non-Veg",
+      category: "pizza"
+    },
+    {
+      id: 2,
+      name: "Classic Cheeseburger",
+      restaurant: "Burger King",
+      rating: 4.5,
+      reviews: 890,
+      price: 8.99,
+      image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80",
+      tag: "Non-Veg",
+      category: "burger"
+    },
+    {
+      id: 3,
+      name: "Chicken Biryani",
+      restaurant: "Biryani House",
+      rating: 4.7,
+      reviews: 2100,
+      price: 12.99,
+      image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80",
+      tag: "Non-Veg",
+      category: "biryani"
+    },
+    {
+      id: 4,
+      name: "Veggie Fried Rice",
+      restaurant: "Golden Dragon",
+      rating: 4.4,
+      reviews: 650,
+      price: 10.99,
+      image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80",
+      tag: "Veg",
+      category: "chinese"
+    },
+    {
+      id: 5,
+      name: "Chocolate Lava Cake",
+      restaurant: "Sweet Dreams",
+      rating: 4.9,
+      reviews: 1800,
+      price: 6.99,
+      image: "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=400&q=80",
+      tag: "Veg",
+      category: "desserts"
+    },
+    {
+      id: 6,
+      name: "Margherita Pizza",
+      restaurant: "Domino's",
+      rating: 4.6,
+      reviews: 1500,
+      price: 12.99,
+      image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80",
+      tag: "Veg",
+      category: "pizza"
+    },
+    {
+      id: 7,
+      name: "Chicken Wings",
+      restaurant: "KFC",
+      rating: 4.7,
+      reviews: 980,
+      price: 9.99,
+      image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=400&q=80",
+      tag: "Non-Veg",
+      category: "burger"
+    },
+    {
+      id: 8,
+      name: "Mango Shake",
+      restaurant: "Shake Zone",
+      rating: 4.3,
+      reviews: 450,
+      price: 4.99,
+      image: "https://images.unsplash.com/photo-1626200419199-391ae4be7a41?w=400&q=80",
+      tag: "Veg",
+      category: "drinks"
+    }
+  ];
+
+  // Cart
+  let cart = [];
+  let favorites = [];
+  let currentCategory = 'all';
+
+  // Render Categories
+  function renderCategories() {
+    const grid = document.getElementById('categoriesGrid');
+    grid.innerHTML = categories.map(cat => `
+      <div class="category-card" onclick="filterByCategory('${cat.name.toLowerCase()}')">
+        <div class="category-icon">${cat.icon}</div>
+        <div class="category-name">${cat.name}</div>
+        <div class="category-count">${cat.count}</div>
+      </div>
+    `).join('');
+  }
+
+  // Render Foods
+  function renderFoods(filter = 'all') {
+    const grid = document.getElementById('foodsGrid');
+    let filteredFoods = filter === 'all' ? foods : foods.filter(f => f.category === filter);
+    
+    grid.innerHTML = filteredFoods.map(food => `
+      <div class="food-card">
+        <div class="food-image">
+          <img src="${food.image}" alt="${food.name}">
+          <span class="food-tag ${food.tag === 'Non-Veg' ? 'non-veg' : 'veg'}">${food.tag}</span>
+          <button class="favorite-btn ${favorites.includes(food.id) ? 'active' : ''}" onclick="toggleFavorite(${food.id})">
+            <i class="fas fa-heart"></i>
+          </button>
+        </div>
+        <div class="food-info">
+          <h3 class="food-name">${food.name}</h3>
+          <p class="food-restaurant">${food.restaurant}</p>
+          <div class="food-rating">
+            <i class="fas fa-star rating-star"></i>
+            <span class="rating-value">${food.rating}</span>
+            <span class="rating-count">(${food.reviews}+)</span>
+          </div>
+          <div class="food-footer">
+            <span class="food-price">$${food.price.toFixed(2)}</span>
+            <button class="add-btn" onclick="addToCart(${food.id})"></button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Filter by Category
+  function filterByCategory(category) {
+    renderFoods(category);
+  }
+
+  // Scroll to Menu
+  function scrollToMenu() {
+    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Add to Cart
+  function addToCart(id) {
+    const food = foods.find(f => f.id === id);
+    const existingItem = cart.find(item => item.id === id);
+    
+    if (existingItem) {
+      existingItem.qty++;
+    } else {
+      cart.push({ ...food, qty: 1 });
+    }
+    
+    updateCart();
+    showToast(`${food.name} added to cart!`);
+  }
+
+  // Remove from Cart
+  function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    updateCart();
+  }
+
+  // Update Quantity
+  function updateQty(id, change) {
+    const item = cart.find(item => item.id === id);
+    if (item) {
+      item.qty += change;
+      if (item.qty <= 0) {
+        removeFromCart(id);
+      } else {
+        updateCart();
+      }
+    }
+  }
+
+  // Update Cart Display
+  function updateCart() {
+    const cartItems = document.getElementById('cartItems');
+    const cartBadge = document.getElementById('cartBadge');
+    const cartTotal = document.getElementById('cartTotal');
+    
+    // Update badge
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    cartBadge.textContent = totalQty;
+    
+    // Update total
+    const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    cartTotal.textContent = '$' + total.toFixed(2);
+    
+    // Update cart items
+    if (cart.length === 0) {
+      cartItems.innerHTML = `
+        <div class="cart-empty">
+          <i class="fas fa-shopping-cart"></i>
+          <h4>Your cart is empty</h4>
+          <p>Add some delicious food to get started!</p>
+        </div>
+      `;
+    } else {
+      cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+          <div class="cart-item-info">
+            <h4 class="cart-item-name">${item.name}</h4>
+            <p class="cart-item-price">$${item.price.toFixed(2)}</p>
+          </div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${item.id})">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+  }
+
+  // Toggle Cart
+  function toggleCart() {
+    const sidebar = document.getElementById('cartSidebar');
+    const overlay = document.getElementById('cartOverlay');
+    sidebar.classList.toggle('active');
+    overlay.classList.toggle('active');
+  }
+
+  // Toggle Favorite
+  function toggleFavorite(id) {
+    const index = favorites.indexOf(id);
+    if (index > -1) {
+      favorites.splice(index, 1);
+      showToast('Removed from favorites');
+    } else {
+      favorites.push(id);
+      showToast('Added to favorites!');
+    }
+    renderFoods(currentCategory);
+  }
+
+  // Checkout
+  function checkout() {
+    if (cart.length === 0) {
+      showToast('Your cart is empty!');
+      return;
+    }
+    
+    const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    alert(`Thank you for your order!\n\nTotal: $${total.toFixed(2)}\nYour food will be delivered in 30 minutes!`);
+    cart = [];
+    updateCart();
+    toggleCart();
+  }
+
+  // Show Toast
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    toastMessage.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2000);
+  }
+
+  // Scroll to Section
+  function scrollToSection(sectionId) {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // Initialize
+  renderCategories();
+  renderFoods();
+</script>
+
+</body>
+</html>
